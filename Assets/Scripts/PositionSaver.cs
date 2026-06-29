@@ -7,15 +7,18 @@ namespace DefaultNamespace
 {
 	public class PositionSaver : MonoBehaviour
 	{
+		[Serializable]
 		public struct Data
 		{
 			public Vector3 Position;
 			public float Time;
 		}
 
+        [SerializeField, ReadOnly, Tooltip("Необходимо воспользоваться контекстным меню в инспекторе и командой “Create File”")]
 		private TextAsset _json;
 
-		public List<Data> Records { get; private set; }
+        [field: SerializeField, HideInInspector]
+        public List<Data> Records { get; private set; }
 
 		private void Awake()
 		{
@@ -90,10 +93,19 @@ namespace DefaultNamespace
 			}
 		}
 
-		private void OnDestroy()
-		{
-			//todo logic...
-		}
+        private void OnDestroy()
+        {
+            if (_json == null) return;
+
+            var text = JsonUtility.ToJson(this, true);
+            var path = UnityEditor.AssetDatabase.GetAssetPath(_json);
+            path = Path.Combine(Application.dataPath.Replace("Assets", ""), path);
+            File.WriteAllText(path, text);
+
+            UnityEditor.EditorUtility.SetDirty(_json);
+            UnityEditor.AssetDatabase.SaveAssets();
+            UnityEditor.AssetDatabase.Refresh();
+        }
 #endif
-	}
+    }
 }
