@@ -9,9 +9,11 @@ namespace DefaultNamespace
 		private PositionSaver _save;
 		private float _currentDelay;
 
-        //todo comment: Что произойдёт, если _delay > _duration?
-        //answer comment: Не будут создаваться записи, кроме одной первой
+		//todo comment: Что произойдёт, если _delay > _duration?
+		//answer comment: Не будут создаваться записи, кроме одной первой
+		[field: SerializeField, Range(0.2f, 1f)]
         private float _delay = 0.5f;
+		[field: SerializeField, Min(0.2f)]
 		private float _duration = 5f;
 
 		private void Start()
@@ -21,6 +23,10 @@ namespace DefaultNamespace
 			//При update это бы происходило каждый кадр
             _save = GetComponent<PositionSaver>();
 			_save.Records.Clear();
+			if (_duration <= _delay)
+			{
+				_duration *= _delay;
+			}
 		}
 
 		private void Update()
