@@ -778,8 +778,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cfeea6c708c4d46a70d370982392bb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _ballPrefab: {fileID: 0}
-  _startVelocity: 0
+  _ballPrefab: {fileID: 9125365831062976353, guid: a600fa267a18a4a4b89a088832c0f2fa, type: 3}
+  _startVelocity: 20
   _lifetime: 5
   _respawnDelay: 1
 --- !u!54 &1729871100

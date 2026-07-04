@@ -41,7 +41,9 @@ namespace Netologia.Homework
 		private void Spawn()
 		{
 			_ball = Instantiate(_ballPrefab, transform);
-			_ball.isKinematic = true;
+            _ball.transform.localScale = new Vector3(2f / transform.lossyScale.x, 2f / transform.lossyScale.y, 2f / transform.lossyScale.z);
+            _ball.transform.localPosition = new Vector3(0, 0.5f, 0.5f);
+            _ball.isKinematic = true;
 			_ready = true;
 		}
 
