@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 6467623049305632021}
   - component: {fileID: 8959856364959580144}
   - component: {fileID: 3066770326704557180}
+  - component: {fileID: 4696850781610911073}
   m_Layer: 0
   m_Name: Obstacle
   m_TagString: Untagged
@@ -285,7 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad05b346b45c71a4e922ffe66ac77f4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rotate: {x: 0, y: 0, z: 0}
+  _rotate: {x: 0, y: 50, z: 0}
 --- !u!54 &3066770326704557180
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -313,3 +314,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &4696850781610911073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8869299280951859116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d4e2e41c9d92940bec1f98b8ff97d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _moveTime: 5
+  _delayTime: 1
+  _positions:
+  - {x: 6.6, y: 2.3, z: 9.3}
+  - {x: -6.6, y: 2.3, z: 9.3}
