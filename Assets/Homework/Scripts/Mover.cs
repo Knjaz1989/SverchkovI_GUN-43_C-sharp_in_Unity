@@ -17,10 +17,11 @@ public class Mover : MonoBehaviour
         int prev = 0, curr = 1;
 		var time = 0f;
 		var transform = this.transform;
-		while(true)
+        var wait = new WaitForFixedUpdate(); // один раз, до цикла
+        while (true)
 		{
             rigidbody.MovePosition(Vector3.Lerp(_positions[prev], _positions[curr], time / _moveTime));
-            time += Time.deltaTime;
+            time += Time.fixedDeltaTime;
 			if(time >= _moveTime)
 			{
 				time = 0f;
@@ -29,7 +30,7 @@ public class Mover : MonoBehaviour
 				yield return new WaitForSeconds(_delayTime);
 			}
 
-			yield return null;
-		}
+            yield return wait; // просто используем готовый объект, без пересоздания
+        }
 	}
 }

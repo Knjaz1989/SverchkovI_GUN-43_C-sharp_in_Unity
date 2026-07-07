@@ -7,6 +7,7 @@ public class Gates : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (!other.TryGetComponent<Ball>(out _)) return;
         Debug.Log("Ура!!! Вы забили.");
         _score += 1;
         Destroy(other.gameObject);

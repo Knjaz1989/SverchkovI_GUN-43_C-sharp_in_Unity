@@ -18,10 +18,11 @@ public class Rotator : MonoBehaviour
 
     private IEnumerator DoRotate()
     {
+        var wait = new WaitForFixedUpdate(); // один раз, до цикла
         while (true)
         {
-            _rigidbody.MoveRotation(_rigidbody.rotation * Quaternion.Euler(_rotate * Time.deltaTime));
-            yield return null;
+            _rigidbody.MoveRotation(_rigidbody.rotation * Quaternion.Euler(_rotate * Time.fixedDeltaTime));
+            yield return wait; // просто используем готовый объект, без пересоздания
         }
     }
 }
